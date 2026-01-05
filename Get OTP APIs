@@ -1,0 +1,43 @@
+Sample Message - Your login OTP on ChangePay is 008384. 
+OTP is valid for 15 minutes
+
+Learning - We will see if we can make it 4 4-digit OTP only
+
+SIgnUp API
+
+curl --location 'https://api.test.changepay.in/api/v1/auth/user/' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "phone": "+911234567896",
+    "third_party_id": "8029fb52-2b0e-4881-aeef-17f623fcbd77",
+    "email": "abc6@gmail.com"
+} '
+
+Get OTP
+
+curl --location 'https://api.test.changepay.in/api/v1/auth/token/?third_party_id=8029fb52-2b0e-4881-aeef-17f623fcbd77&phone=5698547855'
+
+Verify OTP
+
+curl --location 'https://api.test.changepay.in/api/v1/auth/token/' \
+--header 'Content-Type: application/json' \
+--data '{
+    "phone": "+918123462610",
+    "token": "371603",
+    "third_party_id": "8029fb52-2b0e-4881-aeef-17f623fcbd77"
+}'
+
+Update Password
+
+curl --location --request PATCH 'https://api.test.changepay.in/api/v1/auth/password/' \
+--header 'Authorization: JWT <USER_TOKEN>’ \
+--header 'Content-Type: application/json' \
+--data '{
+    "password": “Password!”
+}'
+
+Check if User exists
+
+curl --location 'https://api.test.changepay.in/api/v1/auth/user/?phone=+918123462610' \
+--header 'tpid: 8029fb52-2b0e-4881-aeef-17f623fcbd77'
+
